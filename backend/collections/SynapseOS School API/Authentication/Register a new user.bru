@@ -1,0 +1,95 @@
+meta {
+  name: Register a new user
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/auth/register
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "tenantId": "",
+    "username": "",
+    "email": "",
+    "password": "",
+    "firstName": "",
+    "lastName": "",
+    "roleIds": []
+  }
+}
+
+example {
+  name: 201 Response
+  description: User registered successfully
+  
+  request: {
+    url: {{baseUrl}}/auth/register
+    method: POST
+    mode: json
+    body:json: {
+      {
+        "tenantId": "",
+        "username": "",
+        "email": "",
+        "password": "",
+        "firstName": "",
+        "lastName": "",
+        "roleIds": []
+      }
+    }
+  }
+  
+  response: {
+    status: {
+      code: 201
+      text: Created
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}
+
+example {
+  name: 409 Response
+  description: User already exists
+  
+  request: {
+    url: {{baseUrl}}/auth/register
+    method: POST
+    mode: json
+    body:json: {
+      {
+        "tenantId": "",
+        "username": "",
+        "email": "",
+        "password": "",
+        "firstName": "",
+        "lastName": "",
+        "roleIds": []
+      }
+    }
+  }
+  
+  response: {
+    status: {
+      code: 409
+      text: Conflict
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

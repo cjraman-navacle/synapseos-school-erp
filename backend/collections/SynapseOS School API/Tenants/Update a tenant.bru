@@ -1,0 +1,62 @@
+meta {
+  name: Update a tenant
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/tenants/:id
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: 
+}
+
+body:json {
+  {
+    "tenantCode": "",
+    "tenantName": "",
+    "schemaName": ""
+  }
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/tenants/:id
+    method: PATCH
+    mode: json
+    params:path: {
+      id: 
+    }
+  
+    body:json: {
+      {
+        "tenantCode": "",
+        "tenantName": "",
+        "schemaName": ""
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {}
+      '''
+    }
+  }
+}

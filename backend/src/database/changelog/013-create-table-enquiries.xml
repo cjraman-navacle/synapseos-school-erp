@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="013-create-table-enquiries" author="antigravity">
+        <sql splitStatements="true"> DROP TABLE IF EXISTS enquiry_status_history CASCADE; DROP TABLE
+            IF EXISTS enquiry_assessments CASCADE; DROP TABLE IF EXISTS enquiries CASCADE; DROP TYPE
+            IF EXISTS enquiry_status_enum CASCADE; </sql>
+
+        <sql splitStatements="false"> DO $$ BEGIN CREATE TYPE enquiry_status_enum AS ENUM ('DRAFT',
+            'SUBMITTED'); END$$; </sql>
+
+        <createTable tableName="enquiries">
+            <column name="id" type="UUID" defaultValueComputed="gen_random_uuid()">
+                <constraints primaryKey="true" nullable="false" />
+            </column>
+            <column name="tenant_id" type="UUID">
+                <constraints nullable="true" foreignKeyName="fk_enquiry_tenant"
+                    referencedTableName="tenants" referencedColumnNames="tenant_id" />
+            </column>
+            <column name="branch_id" type="UUID" />
+            <column name="enquiry_no" type="VARCHAR(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="parent_name" type="VARCHAR(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="parent_email" type="VARCHAR(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="parent_phone" type="VARCHAR(20)">
+                <constraints nullable="false" />
+            </column>
+            <column name="parent_alt_phone" type="VARCHAR(20)" />
+            <column name="parent_occupation" type="VARCHAR(255)" />
+            <column name="parent_company" type="VARCHAR(255)" />
+            <column name="annual_income" type="VARCHAR(100)" />
+            <column name="has_sibling" type="BOOLEAN" defaultValue="false" />
+            <column name="parent_address" type="TEXT" />
+            <column name="latitude" type="DECIMAL(9,6)" />
+            <column name="longitude" type="DECIMAL(9,6)" />
+            <column name="student_name" type="VARCHAR(255)" />
+            <column name="student_dob" type="DATE" />
+            <column name="current_class" type="VARCHAR(50)" />
+            <column name="applied_class" type="VARCHAR(50)" />
+            <column name="current_school" type="VARCHAR(255)" />
+            <column name="board_preference" type="VARCHAR(50)" />
+            <column name="decision_timeline" type="VARCHAR(100)" />
+            <column name="urgency_level" type="VARCHAR(50)" />
+            <column name="tour_requested" type="BOOLEAN" defaultValue="false" />
+            <column name="enquiry_source" type="TEXT" />
+            <column name="interests" type="TEXT[]" />
+            <column name="transport_required" type="BOOLEAN" defaultValue="false" />
+            <column name="nearest_stop" type="VARCHAR(255)" />
+            <column name="special_needs" type="TEXT" />
+            <column name="medical_conditions" type="TEXT" />
+            <column name="learning_difficulties" type="TEXT" />
+            <column name="previous_grades" type="TEXT" />
+            <column name="achievements" type="TEXT" />
+            <column name="awards" type="TEXT" />
+            <column name="preferred_contact_time" type="VARCHAR(100)" />
+            <column name="preferred_language" type="VARCHAR(100)" />
+            <column name="whatsapp_updates" type="BOOLEAN" defaultValue="true" />
+            <column name="additional_info" type="TEXT" />
+            <column name="how_did_you_hear" type="TEXT" />
+            <column name="referral_name" type="VARCHAR(255)" />
+            <column name="voice_language" type="VARCHAR(20)" defaultValue="en-IN" />
+            <column name="status" type="enquiry_status_enum" defaultValue="DRAFT" />
+            <column name="assigned_to" type="UUID" />
+            <column name="internal_notes" type="TEXT" />
+            <column name="created_at" type="TIMESTAMPTZ" defaultValueComputed="CURRENT_TIMESTAMP" />
+            <column name="updated_at" type="TIMESTAMPTZ" defaultValueComputed="CURRENT_TIMESTAMP" />
+            <column name="deleted_at" type="TIMESTAMPTZ" />
+            <column name="created_by" type="UUID" />
+            <column name="updated_by" type="UUID" />
+            <column name="version" type="INTEGER" />
+        </createTable>
+
+        <addForeignKeyConstraint baseColumnNames="tenant_id, branch_id"
+            baseTableName="enquiries"
+            constraintName="fk_enquiry_branch"
+            referencedTableName="branches"
+            referencedColumnNames="tenant_id, branch_id"
+            onDelete="SET NULL" />
+
+        <createTable tableName="enquiry_status_history">
+            <column name="id" type="UUID" defaultValueComputed="gen_random_uuid()">
+                <constraints primaryKey="true" nullable="false" />
+            </column>
+            <column name="enquiry_id" type="UUID">
+                <constraints nullable="false" foreignKeyName="fk_esh_enquiry"
+                    referencedTableName="enquiries" referencedColumnNames="id" deleteCascade="true" />
+            </column>
+            <column name="from_status" type="enquiry_status_enum" />
+            <column name="to_status" type="enquiry_status_enum">
+                <constraints nullable="false" />
+            </column>
+            <column name="remarks" type="TEXT" />
+            <column name="changed_by" type="VARCHAR(255)" />
+            <column name="created_at" type="TIMESTAMPTZ" defaultValueComputed="CURRENT_TIMESTAMP" />
+            <column name="updated_at" type="TIMESTAMPTZ" defaultValueComputed="CURRENT_TIMESTAMP" />
+            <column name="deleted_at" type="TIMESTAMPTZ" />
+            <column name="created_by" type="UUID" />
+            <column name="updated_by" type="UUID" />
+            <column name="version" type="INTEGER" />
+        </createTable>
+    </changeSet>
+</databaseChangeLog>

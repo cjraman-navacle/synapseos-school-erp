@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="004-create-table-users" author="system">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="users" />
+            </not>
+        </preConditions>
+        <createTable tableName="users">
+            <column name="tenant_id" type="UUID">
+                <constraints nullable="false" />
+            </column>
+            <column name="user_id" type="UUID" defaultValueComputed="uuid_generate_v4()">
+                <constraints nullable="false" />
+            </column>
+            <column name="username" type="VARCHAR(100)">
+                <constraints nullable="false" />
+            </column>
+            <column name="email" type="VARCHAR(150)">
+                <constraints nullable="false" />
+            </column>
+            <column name="password_hash" type="TEXT">
+                <constraints nullable="false" />
+            </column>
+            <column name="status" type="record_status" defaultValue="ACTIVE">
+                <constraints nullable="false" />
+            </column>
+            <column name="first_name" type="VARCHAR(100)" />
+            <column name="last_name" type="VARCHAR(100)" />
+            <column name="phone" type="VARCHAR(20)" />
+            <column name="profile_photo_url" type="VARCHAR(500)" />
+            <column name="branch_id" type="UUID" />
+            <column name="refresh_token" type="TEXT" />
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE"
+                defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false" />
+            </column>
+            <column name="updated_at" type="TIMESTAMP WITH TIME ZONE" />
+            <column name="deleted_at" type="TIMESTAMP WITH TIME ZONE" />
+            <column name="created_by" type="UUID" />
+            <column name="updated_by" type="UUID" />
+            <column name="version" type="INT" defaultValue="0">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+
+        <addPrimaryKey tableName="users" columnNames="tenant_id, user_id" constraintName="pk_users" />
+
+        <addForeignKeyConstraint
+            baseTableName="users"
+            baseColumnNames="tenant_id"
+            constraintName="fk_users_tenant"
+            referencedTableName="tenants"
+            referencedColumnNames="tenant_id"
+            onDelete="RESTRICT" />
+
+        <addUniqueConstraint
+            tableName="users"
+            columnNames="tenant_id, email"
+            constraintName="uq_users_email" />
+    </changeSet>
+
+</databaseChangeLog>

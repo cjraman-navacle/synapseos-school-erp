@@ -1,0 +1,44 @@
+meta {
+  name: Delete a permission
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/permissions/:tenantId/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  tenantId: 
+  id: 
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/permissions/:tenantId/:id
+    method: DELETE
+    mode: none
+    params:path: {
+      tenantId: 
+      id: 
+    }
+  }
+  
+  response: {
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

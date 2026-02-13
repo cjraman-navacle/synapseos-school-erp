@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="008-create-table-role-permissions" author="system">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="role_permissions" />
+            </not>
+        </preConditions>
+        <createTable tableName="role_permissions">
+            <column name="tenant_id" type="UUID"><constraints nullable="false" /></column>
+            <column name="role_id" type="UUID"><constraints nullable="false" /></column>
+            <column name="permission_id" type="UUID"><constraints nullable="false" /></column>
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE"
+                defaultValueComputed="CURRENT_TIMESTAMP"><constraints nullable="false" /></column>
+            <column name="updated_at" type="TIMESTAMP WITH TIME ZONE" />
+            <column name="deleted_at" type="TIMESTAMP WITH TIME ZONE" />
+            <column name="created_by" type="UUID" />
+            <column name="updated_by" type="UUID" />
+            <column name="version" type="INT" defaultValue="0"><constraints nullable="false" /></column>
+        </createTable>
+
+        <addPrimaryKey tableName="role_permissions" columnNames="tenant_id, role_id, permission_id" />
+        <addForeignKeyConstraint baseTableName="role_permissions" baseColumnNames="tenant_id"
+            constraintName="fk_role_perm_tenant" referencedTableName="tenants"
+            referencedColumnNames="tenant_id" onDelete="RESTRICT" />
+        <addForeignKeyConstraint baseTableName="role_permissions"
+            baseColumnNames="tenant_id, role_id" constraintName="fk_role_perm_role"
+            referencedTableName="roles" referencedColumnNames="tenant_id, role_id"
+            onDelete="CASCADE" />
+        <addForeignKeyConstraint baseTableName="role_permissions"
+            baseColumnNames="tenant_id, permission_id" constraintName="fk_role_perm_permission"
+            referencedTableName="permissions" referencedColumnNames="tenant_id, permission_id"
+            onDelete="CASCADE" />
+    </changeSet>
+
+</databaseChangeLog>

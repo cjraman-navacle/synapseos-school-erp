@@ -1,0 +1,47 @@
+meta {
+  name: Search
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:3005/synapseos-core/api/v1/enquiries/search
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "select": [
+      "id",
+      "studentName",
+      "status",
+      "enquiryNo",
+      "createdAt"
+    ],
+    "filters": [
+      {
+        "field": "status",
+        "operator": "eq",
+        "value": "SUBMITTED"
+      }
+    ],
+    "sort": [
+      {
+        "field": "createdAt",
+        "order": "DESC"
+      }
+    ],
+    "limit": 10,
+    "offset": 0
+  }
+}
+
+settings {
+  encodeUrl: false
+  timeout: 0
+}

@@ -1,0 +1,60 @@
+meta {
+  name: Update a permission
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/permissions/:tenantId/:id
+  body: json
+  auth: inherit
+}
+
+params:path {
+  tenantId: 
+  id: 
+}
+
+body:json {
+  {
+    "tenantId": "",
+    "permissionCode": "",
+    "description": ""
+  }
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/permissions/:tenantId/:id
+    method: PATCH
+    mode: json
+    params:path: {
+      tenantId: 
+      id: 
+    }
+  
+    body:json: {
+      {
+        "tenantId": "",
+        "permissionCode": "",
+        "description": ""
+      }
+    }
+  }
+  
+  response: {
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="009-create-table-menus" author="system">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="menus" />
+            </not>
+        </preConditions>
+        <createTable tableName="menus">
+            <column name="tenant_id" type="UUID"><constraints nullable="false" /></column>
+            <column name="menu_id" type="UUID" defaultValueComputed="uuid_generate_v4()"><constraints
+                    nullable="false" /></column>
+            <column name="parent_menu_id" type="UUID" />
+            <column name="menu_code" type="VARCHAR(100)"><constraints nullable="false" /></column>
+            <column name="menu_name" type="VARCHAR(150)"><constraints nullable="false" /></column>
+            <column name="route_path" type="VARCHAR(200)" />
+            <column name="icon" type="VARCHAR(100)" />
+            <column name="display_order" type="INT" defaultValue="0"><constraints nullable="false" /></column>
+            <column name="is_active" type="BOOLEAN" defaultValueBoolean="true"><constraints
+                    nullable="false" /></column>
+            <column name="branch_id" type="UUID" />
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE"
+                defaultValueComputed="CURRENT_TIMESTAMP"><constraints nullable="false" /></column>
+            <column name="updated_at" type="TIMESTAMP WITH TIME ZONE" />
+            <column name="deleted_at" type="TIMESTAMP WITH TIME ZONE" />
+            <column name="created_by" type="UUID" />
+            <column name="updated_by" type="UUID" />
+            <column name="version" type="INT" defaultValue="0"><constraints nullable="false" /></column>
+        </createTable>
+
+        <addPrimaryKey tableName="menus" columnNames="tenant_id, menu_id" constraintName="pk_menus" />
+        <addForeignKeyConstraint baseTableName="menus" baseColumnNames="tenant_id"
+            constraintName="fk_menus_tenant" referencedTableName="tenants"
+            referencedColumnNames="tenant_id" onDelete="RESTRICT" />
+        <addForeignKeyConstraint baseTableName="menus" baseColumnNames="tenant_id, parent_menu_id"
+            constraintName="fk_menus_parent" referencedTableName="menus"
+            referencedColumnNames="tenant_id, menu_id" onDelete="SET NULL" />
+        <addUniqueConstraint tableName="menus" columnNames="tenant_id, menu_code"
+            constraintName="uq_menus_code" />
+    </changeSet>
+
+</databaseChangeLog>

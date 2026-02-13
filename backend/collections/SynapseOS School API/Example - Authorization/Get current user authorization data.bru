@@ -1,0 +1,35 @@
+meta {
+  name: Get current user authorization data
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/example/me
+  body: none
+  auth: inherit
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/example/me
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

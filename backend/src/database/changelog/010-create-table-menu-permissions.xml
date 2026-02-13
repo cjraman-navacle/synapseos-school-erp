@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="010-create-table-menu-permissions" author="system">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="menu_permissions" />
+            </not>
+        </preConditions>
+        <createTable tableName="menu_permissions">
+            <column name="tenant_id" type="UUID"><constraints nullable="false" /></column>
+            <column name="menu_id" type="UUID"><constraints nullable="false" /></column>
+            <column name="permission_id" type="UUID"><constraints nullable="false" /></column>
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE"
+                defaultValueComputed="CURRENT_TIMESTAMP"><constraints nullable="false" /></column>
+            <column name="updated_at" type="TIMESTAMP WITH TIME ZONE" />
+            <column name="deleted_at" type="TIMESTAMP WITH TIME ZONE" />
+            <column name="created_by" type="UUID" />
+            <column name="updated_by" type="UUID" />
+            <column name="version" type="INT" defaultValue="0"><constraints nullable="false" /></column>
+        </createTable>
+
+        <addPrimaryKey tableName="menu_permissions" columnNames="tenant_id, menu_id, permission_id" />
+        <addForeignKeyConstraint baseTableName="menu_permissions" baseColumnNames="tenant_id"
+            constraintName="fk_menu_perm_tenant" referencedTableName="tenants"
+            referencedColumnNames="tenant_id" onDelete="RESTRICT" />
+        <addForeignKeyConstraint baseTableName="menu_permissions"
+            baseColumnNames="tenant_id, menu_id" constraintName="fk_menu_perm_menu"
+            referencedTableName="menus" referencedColumnNames="tenant_id, menu_id"
+            onDelete="CASCADE" />
+        <addForeignKeyConstraint baseTableName="menu_permissions"
+            baseColumnNames="tenant_id, permission_id" constraintName="fk_menu_perm_permission"
+            referencedTableName="permissions" referencedColumnNames="tenant_id, permission_id"
+            onDelete="CASCADE" />
+    </changeSet>
+
+</databaseChangeLog>

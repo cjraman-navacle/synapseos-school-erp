@@ -1,0 +1,35 @@
+meta {
+  name: Admin action - requires USER_MANAGEMENT_DELETE OR ADMIN_ALL permission
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/example/admin-action
+  body: none
+  auth: inherit
+}
+
+example {
+  name: 201 Response
+  
+  request: {
+    url: {{baseUrl}}/example/admin-action
+    method: POST
+    mode: none
+  }
+  
+  response: {
+    status: {
+      code: 201
+      text: Created
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

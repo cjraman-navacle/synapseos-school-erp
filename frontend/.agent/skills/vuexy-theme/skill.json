@@ -1,0 +1,33 @@
+{
+    "name": "vuexy-theme",
+    "version": "1.0.0",
+    "description": "Vuexy React Next.js theme design system knowledge - typography, colors, spacing, component patterns, and MUI customization standards",
+    "keywords": [
+        "vuexy",
+        "design-system",
+        "mui",
+        "nextjs",
+        "theme",
+        "components",
+        "ui"
+    ],
+    "triggers": [
+        "component",
+        "page",
+        "layout",
+        "form",
+        "button",
+        "card",
+        "table",
+        "modal",
+        "vuexy",
+        "design",
+        "style",
+        "theme",
+        "mui",
+        "color",
+        "typography",
+        "spacing"
+    ],
+    "category": "design-system"
+}

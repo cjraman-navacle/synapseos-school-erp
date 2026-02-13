@@ -1,0 +1,108 @@
+meta {
+  name: Login user
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "tenantId": "2a3b840f-4887-4b6e-88d1-c89576db4a46",
+    "email": "cjr@navacle.com",
+    "password": "Welcome@123"
+  }
+}
+
+script:post-response {
+  // Parse the response body
+  const jsonData = res.body;
+  
+  // Check if the response was successful
+  if (jsonData.success === true) {
+      // Set access token in environment
+      bru.setEnvVar("accessToken", jsonData.data.accessToken);
+      
+      // Set refresh token in environment
+      bru.setEnvVar("refreshToken", jsonData.data.refreshToken);
+      
+      // Optional: Set other useful data
+      bru.setEnvVar("userId", jsonData.data.user.userId);
+      bru.setEnvVar("tenantId", jsonData.data.user.tenantId);
+      bru.setEnvVar("branchId", jsonData.data.user.branchId);
+      
+      console.log("Tokens saved successfully");
+  } else {
+      console.log("Login failed - tokens not saved");
+  }
+  
+  
+}
+
+example {
+  name: 200 Response
+  description: Login successful
+  
+  request: {
+    url: {{baseUrl}}/auth/login
+    method: POST
+    mode: json
+    body:json: {
+      {
+        "tenantId": "",
+        "email": "",
+        "password": ""
+      }
+    }
+  }
+  
+  response: {
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}
+
+example {
+  name: 401 Response
+  description: Invalid credentials
+  
+  request: {
+    url: {{baseUrl}}/auth/login
+    method: POST
+    mode: json
+    body:json: {
+      {
+        "tenantId": "",
+        "email": "",
+        "password": ""
+      }
+    }
+  }
+  
+  response: {
+    status: {
+      code: 401
+      text: Unauthorized
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

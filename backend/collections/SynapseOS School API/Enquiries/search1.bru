@@ -1,0 +1,73 @@
+meta {
+  name: search1
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:3005/synapseos-core/api/v1/enquiries
+  body: json
+  auth: inherit
+}
+
+headers {
+  accept: application/json
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmMWRjMTQ5OS03ZDU1LTQ1NTItYTI5ZS00ZWNjZGM1ZWUwNDQiLCJlbWFpbCI6ImNqcmFtYW4ud29ya0BnbWFpbC5jb20iLCJyb2xlIjoicGFyZW50IiwidGVuYW50SWQiOiJiMGVlYjZmMS02MjhkLTRjYjAtYTg4YS0yMWY0NzY5MGYwYzIiLCJpYXQiOjE3NzA1ODE0MTQsImV4cCI6MTc3MDU4NTAxNH0.MtgbbCBtbKhAeJw9482fdRMZf4rKFRXAmihZU31Vnio
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "tenantId": "b0eeb6f1-628d-4cb0-a88a-21f47690f0c2",
+    "branchId": "5c7e0fc4-645a-4549-b86e-2867648c1144",
+    "parentName": "Jani ram",
+    "parentEmail": "john.doe@example.com",
+    "parentPhone": "+919876543210",
+    "parentAltPhone": "+919876543211",
+    "parentOccupation": "Software Architect",
+    "parentCompany": "Synapse Corp",
+    "annualIncome": "15-20 LPA",
+    "hasSibling": false,
+    "parentAddress": "123 Tech Park, Silicon Valley, CA",
+    "latitude": 37.774900,
+    "longitude": -122.419400,
+    "studentName": "Jane Doe",
+    "studentDob": "2018-05-15",
+    "currentClass": "PRE_KG_UUID",
+    "appliedClass": "KINDERGARTEN_UUID",
+    "currentSchool": "Little Angels Nursery",
+    "boardPreference": "CBSE",
+    "decisionTimeline": "NEXT_3_MONTHS_UUID",
+    "urgencyLevel": "HIGH_UUID",
+    "tourRequested": true,
+    "enquirySource": "WEBSITE_UUID",
+    "interests": [
+      "Music",
+      "Art",
+      "Swimming"
+    ],
+    "transportRequired": true,
+    "nearestStop": "Main Gate Circle",
+    "specialNeeds": "None",
+    "medicalConditions": "Peanut Allergy",
+    "learningDifficulties": "None",
+    "previousGrades": "Excellent",
+    "achievements": "First prize in Painting",
+    "awards": "Young Artist of the Year",
+    "preferredContactTime": "EVENING_UUID",
+    "preferredLanguage": "ENGLISH_UUID",
+    "whatsappUpdates": true,
+    "additionalInfo": "Looking for holistic development.",
+    "howDidYouHear": "Friend referral",
+    "referralName": "Robert Smith",
+    "voiceLanguage": "en-IN",
+    "status": "SUBMITTED",
+    "assignedTo": null,
+    "internalNotes": "Follow up urgently via phone."
+  }
+}
+
+settings {
+  encodeUrl: false
+  timeout: 0
+}

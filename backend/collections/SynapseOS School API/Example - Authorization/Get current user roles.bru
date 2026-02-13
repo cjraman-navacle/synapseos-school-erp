@@ -1,0 +1,35 @@
+meta {
+  name: Get current user roles
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/example/roles
+  body: none
+  auth: inherit
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/example/roles
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

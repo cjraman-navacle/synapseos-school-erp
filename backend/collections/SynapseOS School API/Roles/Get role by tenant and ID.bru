@@ -1,0 +1,44 @@
+meta {
+  name: Get role by tenant and ID
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/roles/:tenantId/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  tenantId: 
+  id: 
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/roles/:tenantId/:id
+    method: GET
+    mode: none
+    params:path: {
+      tenantId: 
+      id: 
+    }
+  }
+  
+  response: {
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

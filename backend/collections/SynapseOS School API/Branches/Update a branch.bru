@@ -1,0 +1,64 @@
+meta {
+  name: Update a branch
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/branches/:tenantId/:branchId
+  body: json
+  auth: inherit
+}
+
+params:path {
+  tenantId: 
+  branchId: 
+}
+
+body:json {
+  {
+    "branchCode": "",
+    "branchName": "",
+    "tenantId": ""
+  }
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/branches/:tenantId/:branchId
+    method: PATCH
+    mode: json
+    params:path: {
+      tenantId: 
+      branchId: 
+    }
+  
+    body:json: {
+      {
+        "branchCode": "",
+        "branchName": "",
+        "tenantId": ""
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {}
+      '''
+    }
+  }
+}

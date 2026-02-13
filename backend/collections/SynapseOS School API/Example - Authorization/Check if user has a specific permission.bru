@@ -1,0 +1,35 @@
+meta {
+  name: Check if user has a specific permission
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/example/check-permission
+  body: none
+  auth: inherit
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/example/check-permission
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

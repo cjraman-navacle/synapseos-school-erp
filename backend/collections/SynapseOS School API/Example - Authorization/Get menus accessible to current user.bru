@@ -1,0 +1,35 @@
+meta {
+  name: Get menus accessible to current user
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/example/menus
+  body: none
+  auth: inherit
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/example/menus
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

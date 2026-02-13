@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="014-create-table-enquiry-assessments" author="antigravity">
+        <createTable tableName="enquiry_assessments">
+            <!-- Audit Fields (from BaseEntity) -->
+            <column name="tenant_id" type="uuid">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="assessment_id" type="uuid" defaultValueComputed="gen_random_uuid()">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+
+            <column name="enquiry_id" type="uuid">
+                <constraints nullable="false" />
+            </column>
+
+            <column name="potential_rating" type="integer" />
+            <column name="age_eligibility" type="varchar(50)" />
+            <column name="academic_eligibility" type="varchar(50)" />
+            <column name="assessment_summary" type="text" />
+            <column name="financial_fit" type="varchar(100)" />
+            <column name="negotiation_notes" type="text" />
+
+            <column name="perception_fee_affordability" type="integer" />
+            <column name="perception_curriculum_methodology" type="integer" />
+            <column name="perception_infrastructure_facilities" type="integer" />
+            <column name="parent_supportiveness_rating" type="integer" />
+            <column name="student_academic_potential_rating" type="integer" />
+            <column name="student_social_emotional_fit_rating" type="integer" />
+
+            <column name="strategic_value_for_school" type="text" />
+            <column name="strategic_brand_ambassador_potential" type="varchar(100)" />
+            <column name="strategic_alumnus_sibling" type="varchar(100)" />
+            <column name="overall_summary_notes" type="text" />
+
+            <column name="admission_status" type="varchar(50)" defaultValue="PENDING">
+                <constraints nullable="false" />
+            </column>
+            <column name="rejection_reason" type="text" />
+            <column name="offer_made_date" type="date" />
+            <column name="enrollment_date" type="date" />
+            <column name="admission_number" type="varchar(50)" />
+            <column name="final_counsellor_name" type="varchar(150)" />
+            <column name="final_date" type="date" />
+
+            <!-- Audit columns -->
+            <column name="created_at" type="timestamp with time zone"
+                defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false" />
+            </column>
+            <column name="updated_at" type="timestamp with time zone" />
+            <column name="deleted_at" type="timestamp with time zone" />
+            <column name="created_by" type="uuid" />
+            <column name="updated_by" type="uuid" />
+            <column name="version" type="integer" defaultValueNumeric="0">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint baseColumnNames="tenant_id"
+            baseTableName="enquiry_assessments"
+            constraintName="fk_enquiry_assessments_tenant"
+            referencedColumnNames="tenant_id"
+            referencedTableName="tenants"
+            onDelete="RESTRICT" />
+
+        <addForeignKeyConstraint baseColumnNames="enquiry_id"
+            baseTableName="enquiry_assessments"
+            constraintName="fk_enquiry_assessments_enquiry"
+            referencedColumnNames="id"
+            referencedTableName="enquiries"
+            onDelete="CASCADE" />
+
+        <createIndex indexName="idx_enquiry_assessments_enquiry" tableName="enquiry_assessments"
+            unique="true">
+            <column name="tenant_id" />
+            <column name="enquiry_id" />
+        </createIndex>
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,44 @@
+meta {
+  name: Delete a menu
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{baseUrl}}/menus/:tenantId/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  tenantId: 
+  id: 
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/menus/:tenantId/:id
+    method: DELETE
+    mode: none
+    params:path: {
+      tenantId: 
+      id: 
+    }
+  }
+  
+  response: {
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="011-idx-users-active" author="system">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists tableName="users" indexName="syn_idx_users_tenant_active" />
+            </not>
+        </preConditions>
+        <sql>CREATE INDEX syn_idx_users_tenant_active ON users (tenant_id, status) WHERE deleted_at
+            IS NULL;</sql>
+    </changeSet>
+
+    <changeSet id="011-idx-users-email" author="system">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists tableName="users" indexName="syn_idx_users_tenant_email" />
+            </not>
+        </preConditions>
+        <sql>CREATE INDEX syn_idx_users_tenant_email ON users (tenant_id, email) WHERE deleted_at IS
+            NULL;</sql>
+    </changeSet>
+
+    <changeSet id="011-idx-users-branch" author="system">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists tableName="users" indexName="syn_idx_users_tenant_branch" />
+            </not>
+        </preConditions>
+        <sql>CREATE INDEX syn_idx_users_tenant_branch ON users (tenant_id, branch_id) WHERE
+            deleted_at IS NULL;</sql>
+    </changeSet>
+
+    <changeSet id="011-idx-roles-code" author="system">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists tableName="roles" indexName="syn_idx_roles_tenant_code" />
+            </not>
+        </preConditions>
+        <sql>CREATE INDEX syn_idx_roles_tenant_code ON roles (tenant_id, role_code) WHERE deleted_at
+            IS NULL;</sql>
+    </changeSet>
+
+    <changeSet id="011-idx-permissions-active" author="system">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists tableName="permissions"
+                    indexName="syn_idx_permissions_tenant_code_active" />
+            </not>
+        </preConditions>
+        <sql>CREATE UNIQUE INDEX syn_idx_permissions_tenant_code_active ON permissions (tenant_id,
+            permission_code) WHERE deleted_at IS NULL;</sql>
+    </changeSet>
+
+    <changeSet id="011-idx-user-roles-active" author="system">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists tableName="user_roles"
+                    indexName="syn_idx_user_roles_tenant_user_active" />
+            </not>
+        </preConditions>
+        <sql>CREATE INDEX syn_idx_user_roles_tenant_user_active ON user_roles (tenant_id, user_id,
+            valid_to) WHERE deleted_at IS NULL;</sql>
+    </changeSet>
+
+    <changeSet id="011-idx-menus-active" author="system">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists tableName="menus" indexName="syn_idx_menus_tenant_parent_active" />
+            </not>
+        </preConditions>
+        <sql>CREATE INDEX syn_idx_menus_tenant_parent_active ON menus (tenant_id, parent_menu_id)
+            WHERE is_active = true AND deleted_at IS NULL;</sql>
+    </changeSet>
+
+</databaseChangeLog>

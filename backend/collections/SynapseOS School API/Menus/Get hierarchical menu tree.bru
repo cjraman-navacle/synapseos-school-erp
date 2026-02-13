@@ -1,0 +1,42 @@
+meta {
+  name: Get hierarchical menu tree
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/menus/tree
+  body: none
+  auth: inherit
+}
+
+params:query {
+  tenantId: 
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/menus/tree
+    method: GET
+    mode: none
+    params:query: {
+      tenantId: 
+    }
+  }
+  
+  response: {
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

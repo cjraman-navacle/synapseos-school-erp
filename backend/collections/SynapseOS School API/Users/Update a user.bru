@@ -1,0 +1,74 @@
+meta {
+  name: Update a user
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/users/:tenantId/:id
+  body: json
+  auth: inherit
+}
+
+params:path {
+  tenantId: 
+  id: 
+}
+
+body:json {
+  {
+    "tenantId": "",
+    "username": "",
+    "email": "",
+    "password": "",
+    "firstName": "",
+    "lastName": "",
+    "phone": "",
+    "status": "",
+    "branchId": "",
+    "roleIds": []
+  }
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/users/:tenantId/:id
+    method: PATCH
+    mode: json
+    params:path: {
+      tenantId: 
+      id: 
+    }
+  
+    body:json: {
+      {
+        "tenantId": "",
+        "username": "",
+        "email": "",
+        "password": "",
+        "firstName": "",
+        "lastName": "",
+        "phone": "",
+        "status": "",
+        "branchId": "",
+        "roleIds": []
+      }
+    }
+  }
+  
+  response: {
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

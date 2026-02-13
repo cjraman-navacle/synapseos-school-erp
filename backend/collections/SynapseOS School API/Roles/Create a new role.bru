@@ -1,0 +1,58 @@
+meta {
+  name: Create a new role
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/roles
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "tenantId": "",
+    "roleCode": "",
+    "roleName": "",
+    "description": "",
+    "permissionIds": []
+  }
+}
+
+example {
+  name: 201 Response
+  
+  request: {
+    url: {{baseUrl}}/roles
+    method: POST
+    mode: json
+    body:json: {
+      {
+        "tenantId": "",
+        "roleCode": "",
+        "roleName": "",
+        "description": "",
+        "permissionIds": []
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 201
+      text: Created
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {}
+      '''
+    }
+  }
+}

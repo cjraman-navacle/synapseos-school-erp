@@ -1,0 +1,54 @@
+meta {
+  name: Create a new branch
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/branches
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "branchCode": "",
+    "branchName": "",
+    "tenantId": ""
+  }
+}
+
+example {
+  name: 201 Response
+  
+  request: {
+    url: {{baseUrl}}/branches
+    method: POST
+    mode: json
+    body:json: {
+      {
+        "branchCode": "",
+        "branchName": "",
+        "tenantId": ""
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 201
+      text: Created
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {}
+      '''
+    }
+  }
+}

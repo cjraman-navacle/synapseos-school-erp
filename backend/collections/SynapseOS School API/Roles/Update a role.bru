@@ -1,0 +1,64 @@
+meta {
+  name: Update a role
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/roles/:tenantId/:id
+  body: json
+  auth: inherit
+}
+
+params:path {
+  tenantId: 
+  id: 
+}
+
+body:json {
+  {
+    "tenantId": "",
+    "roleCode": "",
+    "roleName": "",
+    "description": "",
+    "permissionIds": []
+  }
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/roles/:tenantId/:id
+    method: PATCH
+    mode: json
+    params:path: {
+      tenantId: 
+      id: 
+    }
+  
+    body:json: {
+      {
+        "tenantId": "",
+        "roleCode": "",
+        "roleName": "",
+        "description": "",
+        "permissionIds": []
+      }
+    }
+  }
+  
+  response: {
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

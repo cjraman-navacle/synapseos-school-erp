@@ -1,0 +1,35 @@
+meta {
+  name: Protected endpoint - requires USER_MANAGEMENT_CREATE permission
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/example/protected
+  body: none
+  auth: inherit
+}
+
+example {
+  name: 201 Response
+  
+  request: {
+    url: {{baseUrl}}/example/protected
+    method: POST
+    mode: none
+  }
+  
+  response: {
+    status: {
+      code: 201
+      text: Created
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

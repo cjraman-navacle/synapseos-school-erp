@@ -1,0 +1,48 @@
+meta {
+  name: Get branch by tenant and branch ID
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/branches/:tenantId/:branchId
+  body: none
+  auth: inherit
+}
+
+params:path {
+  tenantId: 
+  branchId: 
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/branches/:tenantId/:branchId
+    method: GET
+    mode: none
+    params:path: {
+      tenantId: 
+      branchId: 
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {}
+      '''
+    }
+  }
+}

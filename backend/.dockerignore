@@ -1,0 +1,12 @@
+node_modules
+dist
+npm-debug.log
+.git
+.vscode
+.env
+.env.*
+!.env.example
+*.md
+LICENSE
+.eslintrc.js
+.prettierrc

@@ -1,0 +1,44 @@
+meta {
+  name: Delete a branch
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/branches/:tenantId/:branchId
+  body: none
+  auth: inherit
+}
+
+params:path {
+  tenantId: 
+  branchId: 
+}
+
+example {
+  name: 204 Response
+  
+  request: {
+    url: {{baseUrl}}/branches/:tenantId/:branchId
+    method: DELETE
+    mode: none
+    params:path: {
+      tenantId: 
+      branchId: 
+    }
+  }
+  
+  response: {
+    status: {
+      code: 204
+      text: No Content
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

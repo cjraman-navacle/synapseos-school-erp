@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <!-- Include all changesets in order -->
+    <include file="001-create-enum-record-status.xml" />
+    <include file="002-create-table-tenants.xml" />
+    <include file="003-create-table-branches.xml" />
+    <include file="004-create-table-users.xml" />
+    <include file="005-create-table-roles.xml" />
+    <include file="006-create-table-permissions.xml" />
+    <include file="007-create-table-user-roles.xml" />
+    <include file="008-create-table-role-permissions.xml" />
+    <include file="009-create-table-menus.xml" />
+    <include file="010-create-table-menu-permissions.xml" />
+    <include file="011-create-indexes.xml" />
+    <include file="012-add-is-section-to-menus.xml" />
+    <include file="013-create-table-enquiries.xml" />
+    <include file="014-create-table-enquiry-assessments.xml" />
+
+</databaseChangeLog>

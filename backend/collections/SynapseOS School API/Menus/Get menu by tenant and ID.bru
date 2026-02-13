@@ -1,0 +1,44 @@
+meta {
+  name: Get menu by tenant and ID
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/menus/:tenantId/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  tenantId: 
+  id: 
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/menus/:tenantId/:id
+    method: GET
+    mode: none
+    params:path: {
+      tenantId: 
+      id: 
+    }
+  }
+  
+  response: {
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

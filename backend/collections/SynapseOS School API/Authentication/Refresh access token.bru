@@ -1,0 +1,83 @@
+meta {
+  name: Refresh access token
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/auth/refresh
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{refreshToken}}
+}
+
+script:post-response {
+  // Parse the response body
+  const jsonData = res.body;
+  
+  // Check if the response was successful
+  if (jsonData.success === true) {
+      // Set access token in environment
+      bru.setEnvVar("accessToken", jsonData.data.accessToken);
+      // Set refresh token in environment
+      bru.setEnvVar("refreshToken", jsonData.data.refreshToken);
+      console.log("Tokens saved successfully");
+  } else {
+      console.log("Login failed - tokens not saved");
+  }
+  
+  
+}
+
+example {
+  name: 200 Response
+  description: Token refreshed successfully
+  
+  request: {
+    url: {{baseUrl}}/auth/refresh
+    method: POST
+    mode: none
+  }
+  
+  response: {
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}
+
+example {
+  name: 401 Response
+  description: Invalid refresh token
+  
+  request: {
+    url: {{baseUrl}}/auth/refresh
+    method: POST
+    mode: none
+  }
+  
+  response: {
+    status: {
+      code: 401
+      text: Unauthorized
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

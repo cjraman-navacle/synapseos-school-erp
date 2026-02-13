@@ -1,0 +1,70 @@
+meta {
+  name: Update a menu
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/menus/:tenantId/:id
+  body: json
+  auth: inherit
+}
+
+params:path {
+  tenantId: 
+  id: 
+}
+
+body:json {
+  {
+    "tenantId": "",
+    "menuCode": "",
+    "menuName": "",
+    "routePath": "",
+    "icon": "",
+    "displayOrder": 0,
+    "parentMenuId": "",
+    "isActive": false
+  }
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/menus/:tenantId/:id
+    method: PATCH
+    mode: json
+    params:path: {
+      tenantId: 
+      id: 
+    }
+  
+    body:json: {
+      {
+        "tenantId": "",
+        "menuCode": "",
+        "menuName": "",
+        "routePath": "",
+        "icon": "",
+        "displayOrder": 0,
+        "parentMenuId": "",
+        "isActive": false
+      }
+    }
+  }
+  
+  response: {
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

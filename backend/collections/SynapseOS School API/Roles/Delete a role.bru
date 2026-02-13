@@ -1,0 +1,44 @@
+meta {
+  name: Delete a role
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/roles/:tenantId/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  tenantId: 
+  id: 
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/roles/:tenantId/:id
+    method: DELETE
+    mode: none
+    params:path: {
+      tenantId: 
+      id: 
+    }
+  }
+  
+  response: {
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

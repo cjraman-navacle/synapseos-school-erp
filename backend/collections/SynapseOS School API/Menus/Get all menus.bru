@@ -1,0 +1,48 @@
+meta {
+  name: Get all menus
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/menus
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~tenantId: 
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/menus
+    method: GET
+    mode: none
+    params:query: {
+      ~tenantId: 
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {}
+        ]
+      '''
+    }
+  }
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="001-create-enum-record-status" author="system">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0"> SELECT count(*) FROM pg_type WHERE typname =
+                'record_status' </sqlCheck>
+        </preConditions>
+        <sql> CREATE TYPE record_status AS ENUM ('ACTIVE', 'INACTIVE', 'SUSPENDED', 'PENDING'); </sql>
+        <rollback> DROP TYPE IF EXISTS record_status CASCADE; </rollback>
+    </changeSet>
+
+    <changeSet id="001-enable-uuid-extension" author="system">
+        <sql> CREATE EXTENSION IF NOT EXISTS "uuid-ossp"; </sql>
+    </changeSet>
+
+</databaseChangeLog>

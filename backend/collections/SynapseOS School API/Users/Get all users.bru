@@ -1,0 +1,52 @@
+meta {
+  name: Get all users
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/users
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~page: 
+  ~limit: 
+  ~search: 
+  ~sortBy: 
+  ~sortOrder: 
+  ~tenantId: 
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/users
+    method: GET
+    mode: none
+    params:query: {
+      ~page: 
+      ~limit: 
+      ~search: 
+      ~sortBy: 
+      ~sortOrder: 
+      ~tenantId: 
+    }
+  }
+  
+  response: {
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

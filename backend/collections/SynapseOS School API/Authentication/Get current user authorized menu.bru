@@ -1,0 +1,40 @@
+meta {
+  name: Get current user authorized menu
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/auth/me/menu
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+example {
+  name: 200 Response
+  description: Menu fetched successfully
+  
+  request: {
+    url: {{baseUrl}}/auth/me/menu
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}
